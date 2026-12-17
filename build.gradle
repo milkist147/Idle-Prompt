@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.milkist'
+version = '1.0.33'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Compile against the host APIs; RWML/RWPP provides these at runtime.
+    compileOnly 'io.github.rwpp-team:rwml-core:1.0.2'
+    compileOnly 'io.github.rwpp-team:game-lib:1.15'
+    compileOnly 'io.github.rwpp-team:rwpp-client-jvm:2.0.2'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+}
+
+jar {
+    archiveBaseName = 'Idle-Prompt'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes(
+            'Implementation-Title': '发呆提示器',
+            'Implementation-Version': project.version
+        )
+    }
+}
